@@ -1,0 +1,14 @@
+idf_component_register(
+    SRCS
+        "main.c"
+        "cpu_ops.c"
+        "ppa_bench.c"
+    INCLUDE_DIRS
+        "."
+    REQUIRES
+        esp_driver_ppa
+        esp_mm
+        esp_timer
+        esp_hw_support
+        freertos
+)

@@ -1,0 +1,19 @@
+# Target: ESP32-P4 (matching CrowPanel / standard ESP32-P4 rev < v3, 360 MHz CPU / 180 MHz SYS_CLK)
+CONFIG_IDF_TARGET="esp32p4"
+
+# Compiler performance optimization (-O2) for fair CPU baseline vs. PPA comparison
+CONFIG_COMPILER_OPTIMIZATION_PERF=y
+
+# Flash & PSRAM (200 MHz HEX PSRAM; adjust if your board uses a different PSRAM speed)
+CONFIG_ESPTOOLPY_FLASHSIZE_16MB=y
+CONFIG_IDF_EXPERIMENTAL_FEATURES=y
+CONFIG_SPIRAM=y
+CONFIG_SPIRAM_MODE_HEX=y
+CONFIG_SPIRAM_SPEED_200M=y
+
+# FreeRTOS & Watchdog (disable task WDT so long benchmark sweeps never trip watchdog)
+CONFIG_FREERTOS_HZ=1000
+CONFIG_ESP_TASK_WDT_EN=n
+
+# Larger main task stack for benchmark buffers/statistics arrays
+CONFIG_ESP_MAIN_TASK_STACK_SIZE=8192
